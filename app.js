@@ -4,7 +4,8 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
 let allCalls = [];
-let currentProfile = null;\nlet activeCall = null;
+let currentProfile = null;
+let activeCall = null;
 
 const statusLabels = {
   aguardando_tratativa: "Aguardando tratativa",
@@ -68,7 +69,8 @@ function renderCalls() {
       <td>${formatDate(call.created_at)}</td>
     </tr>`).join("");
   $("emptyState").classList.toggle("hidden", filtered.length !== 0);
-  $("callsBody").classList.toggle("hidden", filtered.length === 0);\n  document.querySelectorAll(".call-row").forEach(row => row.addEventListener("click", () => openCall(row.dataset.callId)));
+  $("callsBody").classList.toggle("hidden", filtered.length === 0);
+  document.querySelectorAll(".call-row").forEach(row => row.addEventListener("click", () => openCall(row.dataset.callId)));
 }
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -154,7 +156,8 @@ async function saveTreatment(event) {
   closeCall();
   await loadCalls();
 }
-\nasync function loadProfile(user) {
+
+async function loadProfile(user) {
   const { data, error } = await supabase.from("profiles").select("id,full_name,email,role,active").eq("id", user.id).single();
   if (error || !data || !data.active) {
     await supabase.auth.signOut();
@@ -190,7 +193,12 @@ $("logoutBtn").addEventListener("click", async () => {
 });
 $("refreshBtn").addEventListener("click", loadCalls);
 $("searchInput").addEventListener("input", renderCalls);
-$("statusFilter").addEventListener("change", renderCalls);\n$("callsBody").addEventListener("keydown", event => { if ((event.key === "Enter" || event.key === " ") && event.target.classList.contains("call-row")) { event.preventDefault(); openCall(event.target.dataset.callId); } });\n$("closeModal").addEventListener("click", closeCall);\n$("cancelModal").addEventListener("click", closeCall);\n$("callModal").addEventListener("click", event => { if (event.target.id === "callModal") closeCall(); });\n$("treatmentForm").addEventListener("submit", saveTreatment);
+$("statusFilter").addEventListener("change", renderCalls);
+$("callsBody").addEventListener("keydown", event => { if ((event.key === "Enter" || event.key === " ") && event.target.classList.contains("call-row")) { event.preventDefault(); openCall(event.target.dataset.callId); } });
+$("closeModal").addEventListener("click", closeCall);
+$("cancelModal").addEventListener("click", closeCall);
+$("callModal").addEventListener("click", event => { if (event.target.id === "callModal") closeCall(); });
+$("treatmentForm").addEventListener("submit", saveTreatment);
 
 supabase.auth.onAuthStateChange((_event, session) => {
   if (!session) setLoggedOut();
