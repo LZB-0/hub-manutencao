@@ -60,7 +60,7 @@ function renderCalls() {
   $("recordCount").textContent = filtered.length + (filtered.length === 1 ? " chamado" : " chamados");
   $("callsBody").innerHTML = filtered.map(call => `
     <tr class="call-row" data-call-id="${call.id}" tabindex="0" title="Abrir tratativa">
-      <td class="protocol">#${call.protocol}</td>
+      <td class="protocol"><button type="button" class="open-call-btn" data-call-id="${call.id}">Abrir #${call.protocol} →</button></td>
       <td class="plate">${escapeHtml(call.vehicle_plate || "—")}</td>
       <td>${escapeHtml(call.requester_full_name || "—")}</td>
       <td>${escapeHtml(call.maintenance_type || "—")}</td>
@@ -70,7 +70,7 @@ function renderCalls() {
     </tr>`).join("");
   $("emptyState").classList.toggle("hidden", filtered.length !== 0);
   $("callsBody").classList.toggle("hidden", filtered.length === 0);
-  document.querySelectorAll(".call-row").forEach(row => row.addEventListener("click", () => openCall(row.dataset.callId)));
+
 }
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
