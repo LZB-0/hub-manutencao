@@ -68,8 +68,28 @@
         <div class="table-wrap"><table><thead><tr><th>PROTOCOLO</th><th>VEÍCULO</th><th>SOLICITANTE</th><th>TIPO DE MANUTENÇÃO</th><th>OFICINA</th><th>STATUS</th><th>ABERTURA</th></tr></thead><tbody id="callsBody"><tr><td colspan="7" class="empty-cell">Carregando chamados...</td></tr></tbody></table></div>
         <div id="emptyState" class="empty-state hidden"><div class="empty-symbol">▤</div><strong>Nenhum chamado encontrado</strong><p>Quando as solicitações do formulário forem integradas, elas aparecerão nesta fila.</p></div>
       </section>
-      <footer class="app-footer">HUB de Manutenção <span>•</span> Ambiente inicial de implantação</footer>
+      <footer class="app-footer">HUB de Manutenção <span>•</span> Gestão de chamados</footer>
     </main>
+  </div>
+  <div id="callModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="treatment-modal">
+      <div class="modal-head"><div><p class="eyebrow">TRATATIVA DO CHAMADO</p><h2 id="modalTitle">Chamado #</h2></div><button id="closeModal" class="modal-close" aria-label="Fechar">×</button></div>
+      <div id="callDetails" class="call-details"></div>
+      <form id="treatmentForm">
+        <div class="form-grid">
+          <div><label for="treatmentStatus">Status</label><select id="treatmentStatus" required><option value="aguardando_tratativa">Aguardando tratativa</option><option value="em_tratativa">Em tratativa</option><option value="encaminhado_oficina">Encaminhado à oficina</option><option value="em_manutencao">Em manutenção</option><option value="aguardando_retirada">Aguardando retirada</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option></select></div>
+          <div><label for="workshopName">Oficina</label><input id="workshopName" type="text" placeholder="Nome da oficina"></div>
+          <div><label for="sentToWorkshop">Data de envio à oficina</label><input id="sentToWorkshop" type="date"></div>
+          <div><label for="serviceCompleted">Data de conclusão do serviço</label><input id="serviceCompleted" type="date"></div>
+          <div><label for="vehicleAvailable">Veículo disponível em</label><input id="vehicleAvailable" type="date"></div>
+          <div><label for="vehiclePicked">Data da retirada</label><input id="vehiclePicked" type="date"></div>
+        </div>
+        <label for="treatmentNotes">Observações da tratativa</label>
+        <textarea id="treatmentNotes" rows="4" placeholder="Registre o andamento, diagnóstico, pendências ou orientações..."></textarea>
+        <p id="saveMessage" class="save-message" role="status"></p>
+        <div class="modal-actions"><button type="button" id="cancelModal" class="secondary-btn">Cancelar</button><button type="submit" class="primary-btn save-btn">Salvar tratativa <span>→</span></button></div>
+      </form>
+    </section>
   </div>
   <script type="module" src="./app.js"></script>
 </body>
