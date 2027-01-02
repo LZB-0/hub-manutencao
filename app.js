@@ -59,7 +59,7 @@ function renderCalls() {
   });
   $("recordCount").textContent = filtered.length + (filtered.length === 1 ? " chamado" : " chamados");
   $("callsBody").innerHTML = filtered.map(call => `
-    <tr>
+    <tr class="call-row" data-call-id="${call.id}" tabindex="0" title="Abrir tratativa">
       <td class="protocol">#${call.protocol}</td>
       <td class="plate">${escapeHtml(call.vehicle_plate || "—")}</td>
       <td>${escapeHtml(call.requester_full_name || "—")}</td>
